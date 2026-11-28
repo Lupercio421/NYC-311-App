@@ -1,0 +1,29 @@
+{% extends "base.html" %} {% block content %}
+<div class="container">
+  <div class="col-4">
+    <h5><font color="red">Top 3 boroughs </font></h5>
+    <p>3 Boroughs with the most calls</p>
+    <table class="table-responsive-sm table-dark">
+    <thead>
+        <tr>
+        <th scope="col">Borough</th>
+        <th scope="col">Numbers</tr>
+            </tr>
+    </thead>
+    <tbody>
+  {% for pair in pairs %}
+  <tr>
+    <td>{{ pair[0]}}</td>
+    <td>{{ pair[1]}}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+    <h1>311 Calls analysis</h1>
+    <div class="col-8">
+        <h5><font color="firebrick"></p>
+        {{cmap|safe}}</div>
+        
+</div>
+{% endblock %}
