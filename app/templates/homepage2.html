@@ -28,6 +28,9 @@
           <button class="btn btn-primary" type="submit">Search calls</button>
         </div>
         <small id="zipcode-help">Enter a five-digit NYC ZIP code.</small>
+        {% if message %}
+        <p class="zipcode-message" role="status">{{ message }}</p>
+        {% endif %}
       </form>
     </div>
   </div>

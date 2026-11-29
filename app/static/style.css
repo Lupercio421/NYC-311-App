@@ -128,6 +128,12 @@ body {
   color: var(--muted);
 }
 
+.zipcode-message {
+  margin: 0.75rem 0 0;
+  color: #7a1f24;
+  font-weight: 700;
+}
+
 .btn-primary {
   min-height: 48px;
   padding-inline: 1.25rem;
