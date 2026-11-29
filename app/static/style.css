@@ -77,11 +77,13 @@ body {
 
 .hero-content {
   max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .hero h1 {
   max-width: 700px;
-  margin: 0.5rem 0 1rem;
+  margin: 0.5rem auto 1rem;
   font-size: clamp(2.5rem, 7vw, 5rem);
   line-height: 1.05;
 }
@@ -100,7 +102,7 @@ body {
 
 .zipcode-form {
   max-width: 590px;
-  margin-top: 2rem;
+  margin: 2rem auto 0;
   padding: 1.25rem;
   background: rgba(255, 255, 255, 0.98);
   border-radius: 0.75rem;
@@ -211,9 +213,29 @@ body {
   box-shadow: 0 12px 32px rgba(23, 33, 60, 0.08);
 }
 
+.map-panel {
+  overflow: hidden;
+}
+
+.map-panel > div,
+.map-panel > div > div {
+  width: 100% !important;
+}
+
+.map-panel > div > div {
+  height: 520px !important;
+  padding-bottom: 0 !important;
+}
+
+.map-panel > div > div > div,
 .map-panel iframe {
+  height: 100% !important;
+}
+
+.map-panel iframe {
+  display: block;
   width: 100%;
-  min-height: 520px;
+  min-height: 0;
   border: 0;
 }
 
@@ -279,6 +301,10 @@ body {
   .map-section,
   .analysis-page {
     padding: 3.5rem 0;
+  }
+
+  .map-panel > div > div {
+    height: 420px !important;
   }
 }
 
