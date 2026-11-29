@@ -36,17 +36,21 @@
       <section class="mt-4" aria-labelledby="comment-form-heading">
         <h2 id="comment-form-heading">Add a comment</h2>
         <form action="/" method="post">
+          {% if error %}
+          <p id="contents-error" class="alert alert-danger" role="alert">{{ error }}</p>
+          {% endif %}
           <div class="mb-3">
             <label for="contents" class="form-label">Comment</label>
             <textarea
               id="contents"
               name="contents"
               class="form-control"
+              {% if error %}aria-describedby="contents-error" aria-invalid="true"{% endif %}
               rows="4"
               maxlength="4096"
               placeholder="Enter a comment"
               required
-            ></textarea>
+            >{{ submitted_comment }}</textarea>
           </div>
           <button type="submit" class="btn btn-success">Post comment</button>
         </form>
