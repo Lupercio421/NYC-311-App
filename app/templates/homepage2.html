@@ -1,388 +1,111 @@
-{% extends "base.html" %} {% block content %}
-<style>
-  body,html{
-  width:100%;height:100%
-}
-body{
-  font-family:Merriweather,'Helvetica Neue',Arial,sans-serif
-}
-hr{
-  max-width:50px;border-width:3px;border-color:#f3ea00
-}
-hr.light{
-border-color:#fff
-}
-a{
-color:#f3ea00;-webkit-transition:all .2s;transition:all .2s
-}
-p{
-	color:#fff; font-family:Merriweather,'Helvetica Neue',Arial,sans-serif
-}
-a:hover{
-color:#f3ea00
-}
-h1,h2,h4,h5{
-	color:#fff; font-family:'Open Sans','Helvetica Neue',Arial,sans-serif
-}
-h3{
-	color:#f3ea00; font-family:'Open Sans','Helvetica Neue',Arial,sans-serif
-}
-.bg-primary{
-background-color:#2B2D2E!important
-}
-.bg-dark{
-background-color:#212529!important
-}
-.text-faded{
-color:rgba(255,255,255,.7)
-}
-section{
-padding:8rem 0
-}
-.section-heading{
-margin-top:0
-}
-.marketing .col-lg-4 {
-	margin-bottom: 1.5rem;
-	text-align: center;
-}
-.marketing h3 {
-  	font-weight: 400;
-}
-.marketing .col-lg-4 p {
-  	margin-right: .75rem;
-  	margin-left: .75rem;
-}
-::-moz-selection{
-color:#fff;background:#212529;text-shadow:none
-}
-::selection{
-color:#fff;background:#212529;text-shadow:none
-}
-img::-moz-selection{
-color:#fff;background:0 0
-}
-img::selection{
-color:#fff;background:0 0
-}
-img::-moz-selection{
-color:#fff;background:0 0
-}
-#mainNav{
-border-bottom:1px solid rgba(33,37,41,.1);
-background-color:#fff;
-font-family:'Open Sans','Helvetica Neue',Arial,sans-serif;
--webkit-transition:all .2s;transition:all .2s
-}
-#mainNav .navbar-brand{
-font-weight:700;text-transform:uppercase;color:#f3ea00;font-family:'Open Sans','Helvetica Neue',Arial,sans-serif
-}
-#mainNav .navbar-brand:focus,#mainNav .navbar-brand:hover{
-color:#f3ea00
-}
-#mainNav .navbar-nav>li.nav-item>a.nav-link,#mainNav .navbar-nav>li.nav-item>a.nav-link:focus{
-font-size:.9rem;font-weight:700;text-transform:uppercase;color:#212529
-}
-#mainNav .navbar-nav>li.nav-item>a.nav-link:focus:hover,#mainNav .navbar-nav>li.nav-item>a.nav-link:hover{
-color:#f3ea00
-}
-#mainNav .navbar-nav>li.nav-item>a.nav-link.active,#mainNav .navbar-nav>li.nav-item>a.nav-link:focus.active{
-color:#f3ea00!important;background-color:transparent
-}
-#mainNav .navbar-nav>li.nav-item>a.nav-link.active:hover,#mainNav .navbar-nav>li.nav-item>a.nav-link:focus.active:hover{
-background-color:transparent}@media (min-width:992px){
-  #mainNav{
-    border-color:transparent;background-color:transparent
-  }
-  #mainNav .navbar-brand{
-  color:rgba(255,255,255,.7)
-  }
-  #mainNav .navbar-brand:focus,#mainNav .navbar-brand:hover{
-  color:#fff
-  }
-  #mainNav .navbar-nav>li.nav-item>a.nav-link{
-  padding:.5rem 1rem
-  }
-  #mainNav .navbar-nav>li.nav-item>a.nav-link,#mainNav .navbar-nav>li.nav-item>a.nav-link:focus{
-  color:rgba(255,255,255,.7)
-  }
-  #mainNav .navbar-nav>li.nav-item>a.nav-link:focus:hover,#mainNav .navbar-nav>li.nav-item>a.nav-link:hover{
-  color:#fff
-  }
-  #mainNav.navbar-shrink{
-  border-bottom:1px solid rgba(33,37,41,.1);background-color:#fff
-  }
-  #mainNav.navbar-shrink .navbar-brand{
-  color:#f3ea00
-  }
-  #mainNav.navbar-shrink .navbar-brand:focus,#mainNav.navbar-shrink .navbar-brand:hover{
-  color:#f3ea00
-  }
-  #mainNav.navbar-shrink .navbar-nav>li.nav-item>a.nav-link,#mainNav.navbar-shrink .navbar-nav>li.nav-item>a.nav-link:focus{
-  color:#212529
-  }
-  #mainNav.navbar-shrink .navbar-nav>li.nav-item>a.nav-link:focus:hover,#mainNav.navbar-shrink .navbar-nav>li.nav-item>a.nav-link:hover{
-  color:#f3ea00
-   }
-}
-header.masthead{
-  padding-top:10rem;padding-bottom:calc(10rem - 56px);background-position:center center;background-size:cover
-}
-header.masthead hr{
-  margin-top:30px;margin-bottom:30px
-}
-header.masthead h1{
-  font-size:2rem
-}
-header.masthead p{
-  font-weight:300
-}
-@media (
-  min-width:768px
-)
-{
-  header.masthead p{
-    font-size:1.15rem
-  }
-}
-@media (
-  min-width:992px
-  )
-  {
-    header.masthead{
-      height:100vh;
-      min-height:650px;
-      padding-top:0;
-      padding-bottom:0
-    }
-    header.masthead h1{
-      font-size:3rem
-    }
-  }
-  @media (
-    min-width:1200px
-  )
-{
-  header.masthead h1{
-    font-size:4rem
-  }
-}
-.service-box{
-  max-width:400px
-}
-.text-primary{
-color:#f3ea00!important
-}
-.btn{
-font-weight:700;
-background-color: #f3ea00;
-color:#2B2D2E;
-text-transform:uppercase;
-border:none;
-border-radius:300px;
-font-family:'Open Sans','Helvetica Neue',Arial,sans-serif
-}
-.btn-xl{
-padding:1rem 2rem
-}
-.btn-primary{
-background-color:#f3ea00;
-border-color:#f3ea00
-}
-.btn-primary:active,.btn-primary:focus,.btn-primary:hover{
-color:#fff;background-color:#ee4b28!important
-}
-.btn-primary:active,.btn-primary:focus{
--webkit-box-shadow:0 0 0 .2rem rgba(240,95,64,.5)!important;
-box-shadow:0 0 0 .2rem rgba(240,95,64,.5)!important
-}
-header{
-/* background-image:"{{url_for('static', filename='img/header.jpg')}}"; */
-background-image: url('/static/img/example.png');
-/*background-color: burlywood;*/
-}
-#map{
-  background-color:burlywood;
-}
-</style>
-<!-- <script>
-  // Initialize the platform object:
-  var platform = new H.service.Platform({
-    'apikey': '3kTqBlFO8cu5cPA9bVprqMEIn3zadNDwb5Qu7Ri6Uzk'
-    });
-  const lat = 22.719568;
-  const long = 75.857727;
-// Obtain the default map types from the platform object
-    var maptypes = platform.createDefaultLayers();
-    // Instantiate (and display) a map object:
-    var map = new H.Map(
-    document.getElementById('mapcontainer'),
-    maptypes.vector.normal.map,
-    {
-     zoom: 10,
-     center: { lat: lat, lng: long }
-    });
-    var marker = new H.map.Marker({ lat: lat, lng: long });
-  // Add the marker to the map:
-  map.addObject(marker);
-</script> -->
+{% extends "base.html" %}
+{% block title %}NYC 311 Calls by Neighborhood{% endblock %}
 
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="eyebrow">NYC 311 Open Data</p>
+      <h1>What 311 calls were made in your area?</h1>
+      <p class="hero-description">Enter a ZIP code to explore nearby calls on the map.</p>
 
-  <body id="page-top">
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">Home</a>
-        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#about">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#map">Map</a>
-            </li>
-          </ul>
+      <form class="zipcode-form" action="{{ url_for('nyc311.home') }}" method="post">
+        <label for="zipcode">ZIP code</label>
+        <div class="zipcode-controls">
+          <input
+            type="text"
+            id="zipcode"
+            name="zipcode"
+            class="form-control"
+            inputmode="numeric"
+            autocomplete="postal-code"
+            pattern="[0-9]{5}"
+            maxlength="5"
+            placeholder="10001"
+            aria-describedby="zipcode-help"
+            required
+          >
+          <button class="btn btn-primary" type="submit">Search calls</button>
         </div>
+        <small id="zipcode-help">Enter a five-digit NYC ZIP code.</small>
+        {% if message %}
+        <p class="zipcode-message" role="status">{{ message }}</p>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">About the project</p>
+        <h2>How the pandemic changed 311 calls</h2>
       </div>
-    </nav>
 
-    <header class="masthead text-center text-white d-flex">
-      <div class="container my-auto" >
-        <div class="row">
-          <div class="col">
+      <div class="feature-grid">
+        <article class="feature-card">
+          <img src="{{ url_for('static', filename='img/first.jpg') }}" alt="Microscopic model of a coronavirus">
+          <h3>What?</h3>
+          <p>The coronavirus pandemic forced New York City to close down. Residents left home mainly to obtain essentials such as food.</p>
+        </article>
 
-          </div>
-          <div class="col-6">
-            <h1 class="text-uppercase">
-              <strong>What 311 phone calls were made in your area?</strong>
-            </h1>
-            <hr>
-          </div>
-          <div class="col">
+        <article class="feature-card">
+          <img src="{{ url_for('static', filename='img/second.png') }}" alt="Hunter College crest">
+          <h3>Who?</h3>
+          <p>Students at Hunter College developed this project to explore 311 calls made during the lockdown.</p>
+        </article>
 
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-
-          </div>
-          <div class="col-5">
-            <p class="text-faded mb-5">Enter your Zipcode below:</p>
-          </div>
-          <div class="col">
-
-          </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            </div>
-            <div class="col">
-              <div class="input-group">
-                <form action="{{ url_for("home")}}" method="post">
-                  <div class="row">
-                    <div class="col">
-
-                    </div>
-                    <div class="col-6">
-
-                      <input type="text" id= "zipcode" name = "zipcode" class="form-control" placeholder="zipcode" aria-label="zipcode" aria-describedby="basic-addon2">
-                      <div class="input-group-append">
-                      <button class="btn btn-outline-secondary" type="submit">Submit</button>
-                      </div>
-
-                    </div>
-                    <div class="col">
-
-                    </div>
-
-                  </div>
-            </div>
-          </div>
-            <div class="col">
-            </div>
-        </div>
+        <article class="feature-card">
+          <img src="{{ url_for('static', filename='img/third.jpg') }}" alt="NYC 311 logo">
+          <h3>Why?</h3>
+          <p>The project uses neighborhood complaints to show what residents experienced across the city during this period.</p>
+        </article>
       </div>
-    </header>
-
-    <section class="bg-primary" id="about">
-      <div class="container marketing">
-        <div class="row">
-          <div class="col-lg-4">
-            <img src="/static/img/first.jpg" class="rounded-circle" alt="Covid" width="40%" height="40%">
-            <h3>What?</h3>
-            <p>The corona virus pandemic forced all of New York City to close down. Only allowing people to leave their homes to pick up essentials like food. We were stuck in our homes from feb 2020 to may 2020. This is the city that never sleeps, so how did we fill up our time?</p>
-          </div><!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <img src="/static/img/second.png" class="rounded-circle" alt="Hunter" width="40%" height="40%">
-            <h3>Who?</h3>
-            <p>We're Students attending Hunter College that thought it would be interesting to see the 311 calls made during lockdown</p>
-          </div><!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <img src="/static/img/third.jpg" class="rounded-circle" alt="NYC311" width="40%" height="40%">
-            <h3>Why?</h3>
-            <p>What better way to find out what happened in those long 3 months than to see what complaints were made in each neighborhood of NYC. Our website allows a user to search up what type of 311 calls were made in each part of the city</p>
-          </div>
-        </div>
-    </section>
-
-    <section id= "map">
-        <div class= "container">
-          <div class = "row">
-            <div class="col-lg-8 mx-auto text-center">
-              <h4 class="section-heading text-black">Map</h4>
-              <hr class="my-4">
-              <div class="row">
-                <div class = "col-lg-8 mx-auto text-center">
-                  <font color="firebrick">map of the local 311 calls near you</p>
-                {{cmap|safe}}
-              </div>
-            </div>
-              <div class="col-lg-8 mx-auto text-center">
-                <h5><font color="Gold">Top 3 boroughs </font></h5>
-                <p>3 Boroughs with the most calls</p>
-                <div class="col-lg-8 mx-auto text-center">
-                  <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                        <th scope="col">Borough</th>
-                        <th scope="col">Number of Calls made</tr>
-                        </tr>
-                    </thead>
-                      <tbody>
-                    {% for pair in pairs %}
-                    <tr>
-                      <td>{{ pair[0]}}</td>
-                      <td>{{ pair[1]}}</td>
-                    </tr>
-                    {% endfor %}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    </div>
   </section>
 
+  <section
+    class="map-section"
+    id="map"
+    data-scroll-to-map="{% if scroll_to_map %}true{% else %}false{% endif %}"
+  >
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Explore the data</p>
+        <h2>Local 311 calls</h2>
+      </div>
 
+      <div class="map-layout">
+        <div class="map-panel" aria-label="Map of 311 calls">
+          {{ cmap|safe }}
+        </div>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
-
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for this template -->
-    <script src="js/creative.min.js"></script>
-
-
-  </body>
+        <div class="borough-panel">
+          <h3>Top 3 boroughs</h3>
+          <p>Boroughs with the most calls</p>
+          <div class="table-responsive">
+            <table class="table borough-table">
+              <thead>
+                <tr>
+                  <th scope="col">Borough</th>
+                  <th scope="col">Number of calls</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for pair in pairs %}
+                <tr>
+                  <td>{{ pair[0] }}</td>
+                  <td>{{ pair[1] }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 {% endblock %}

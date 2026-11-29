@@ -1,43 +1,60 @@
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NYC 311 Project Comments</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    >
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand" href="/">NYC 311</a>
+      </div>
+    </nav>
 
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
-        <title>My scratchboard page</title>
-    </head>
+    <main class="container py-5">
+      <h1>Project comments</h1>
 
-    <body>
-        <nav class="navbar navbar-inverse">
-            <div class="container">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                        <span class="sr-only">Toggle navigation</span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                    <a class="navbar-brand" href="#">My scratchpad</a>
-                </div>
-            </div>
-        </nav>
+      {% if comments %}
+      <section aria-label="Submitted comments">
+        {% for comment in comments %}
+        <article class="card mb-3">
+          <div class="card-body">
+            {{ comment.content }}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <p>No comments have been posted yet.</p>
+      {% endif %}
 
-
-        <div class="container">
-            {% for comment in comments %}
-                <div class="row">
-                    {{ comment.content }}
-                </div>
-            {% endfor %}
-
-            <div class="row">
-                <form action="." method="POST">
-                    <textarea name="contents" placeholder="Enter a comment" class="form-control"></textarea>
-                    <input type="submit" class="btn btn-success" value="Post comment">
-                </form>
-            </div>
-
-        </div><!-- /.container -->
-    </body>
+      <section class="mt-4" aria-labelledby="comment-form-heading">
+        <h2 id="comment-form-heading">Add a comment</h2>
+        <form action="/" method="post">
+          {% if error %}
+          <p id="contents-error" class="alert alert-danger" role="alert">{{ error }}</p>
+          {% endif %}
+          <div class="mb-3">
+            <label for="contents" class="form-label">Comment</label>
+            <textarea
+              id="contents"
+              name="contents"
+              class="form-control"
+              {% if error %}aria-describedby="contents-error" aria-invalid="true"{% endif %}
+              rows="4"
+              maxlength="4096"
+              placeholder="Enter a comment"
+              required
+            >{{ submitted_comment }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-success">Post comment</button>
+        </form>
+      </section>
+    </main>
+  </body>
 </html>
