@@ -1,6 +1,7 @@
 Flask>=3.1,<4
 Flask-SQLAlchemy>=3.1,<4
 folium>=0.19,<1
+gunicorn>=27.0.1,<28
 matplotlib>=3.8,<4
 mysql-connector-python>=9,<10
 pandas>=2.2,<4
