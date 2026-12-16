@@ -54,7 +54,7 @@ Visit `http://127.0.0.1:8000/` and verify the home page and a ZIP-code search.
 
 - [ ] Trigger the first deployment and inspect both build and runtime logs. Railway's [deployment guide](https://docs.railway.com/deployments) describes start commands, logs, health checks, and rollbacks.
 - [ ] Confirm the deployment remains running and that Railway reports no missing dependency, import, CSV path, or port-binding errors.
-- [ ] Generate a Railway public domain in the service's networking settings.
+- [ ] In the deployed service, open **Settings → Networking → Public Networking** and select **Generate Domain**. Copy the generated `*.up.railway.app` domain; the app's home page is at `https://<generated-domain>/` (the root path `/`). The deployment logs show the start command, not this public URL.
 - [ ] Test the public page, static assets, invalid ZIP feedback, a ZIP with matching records, and a ZIP with no results.
 - [ ] Check the service's memory and startup behavior after the first page request, since this is when the app loads the full CSV into memory.
 - [ ] Optionally configure a Railway health check after choosing an endpoint. Railway health checks require a successful 2xx response; see [Healthchecks](https://docs.railway.com/deployments/healthchecks). Do not configure one until its behavior and the CSV loading cost are understood.
